@@ -4,9 +4,30 @@ public class MercenariesFarm {
 
 	public MercenariesFarm() {
 
-		ImageAction.CLOSE_PROJECTS.isOnScreen();
-		ImageAction.CLOSE_PROJECTS.clickDouble();
-		ImageAction.CLOSE_PROJECTS.clickDouble();
+		waitClickOnce(ImageAction.INSTANCE);
+
+	}
+
+	private void waitClickOnce(ImageAction... imageActionList) {
+
+		ImageAction imageActionFound = null;
+		boolean imageFound = false;
+
+		while (!imageFound) {
+
+			for (ImageAction imageAction : imageActionList) {
+
+				if (!imageAction.isOnScreen())
+					continue;
+
+				imageActionFound = imageAction;
+				imageFound = true;
+
+			}
+
+		}
+
+		imageActionFound.clickOnce();
 
 	}
 

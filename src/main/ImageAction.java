@@ -13,7 +13,7 @@ import javax.imageio.ImageIO;
 
 public enum ImageAction {
 
-	CLOSE_PROJECTS("closeProjects");
+	INSTANCE("choose bounty");
 
 	private BufferedImage bufferedImage, screenImage;
 	private Robot robot;
@@ -21,37 +21,42 @@ public enum ImageAction {
 	private Vector2 topLeftVector, centerVector;
 	private long millis = 100;
 
-	private ImageAction(String filePath) {
-		create(filePath);
+	private ImageAction(String fileName) {
+		create(fileName);
 	}
 
-	private void moveToCenter() {
+	public void moveToCenter() {
 		this.robot.mouseMove(this.centerVector.x, this.centerVector.y);
+	}
+
+	private void resetCursor() {
+		this.robot.mouseMove(0, 0);
 	}
 
 	public void clickOnce() {
 
-		System.out.println("click once");
+		System.out.println("click once - " + this);
 		clickSleep();
-		System.out.println();
 
 	}
 
 	public void clickDouble() {
 
-		System.out.println("click double");
+		System.out.println("click double - " + this);
 		clickSleep();
 		clickSleep();
-		System.out.println();
 
 	}
 
 	private void clickSleep() {
 
-		sleep();
+		Sleep.sleep(this.millis);
 		moveToCenter();
 		this.robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
 		this.robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
+
+		Sleep.sleep(this.millis);
+		resetCursor();
 
 	}
 
@@ -66,7 +71,8 @@ public enum ImageAction {
 				if (imageMatch(x, y))
 					imageFound = true;
 
-		System.out.println("image - " + this);
+		System.out.println("searching for image");
+		System.out.println(this);
 		System.out.println("found - " + imageFound);
 		System.out.println();
 
@@ -100,10 +106,10 @@ public enum ImageAction {
 
 	private void create(String filePath) {
 
-		String fp = filePath + ".png";
+		filePath = "src/images/" + filePath + ".png";
 
 		try {
-			this.bufferedImage = ImageIO.read(new File(fp));
+			this.bufferedImage = ImageIO.read(new File(filePath));
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -114,14 +120,6 @@ public enum ImageAction {
 			e.printStackTrace();
 		}
 
-	}
-
-	private void sleep() {
-		try {
-			Thread.sleep(this.millis);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
 	}
 
 }
