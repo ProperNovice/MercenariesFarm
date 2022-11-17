@@ -14,7 +14,7 @@ import javax.imageio.ImageIO;
 public enum ImagePrecision {
 
 	CHOOSE_BOUNTY("choose bounty", 1861, 1055), CHOOSE_PARTY("choose party", 1753, 1124),
-	PLAY("play", 1878, 1053);
+	PLAY("play", 1878, 1053), PLAYED_03("03 played", 1936, 668);
 
 	private BufferedImage bufferedImage, screenImage;
 	private Robot robot;
@@ -85,20 +85,6 @@ public enum ImagePrecision {
 	public boolean isOnScreen() {
 
 		this.screenImage = this.robot.createScreenCapture(this.screenRectangle);
-
-		System.out.println("searching for image");
-		System.out.println(this);
-
-		boolean imageFound = imageMatch();
-
-		System.out.println("found - " + imageFound);
-		System.out.println();
-
-		return imageFound;
-
-	}
-
-	private boolean imageMatch() {
 
 		double nonAccuratePixels = 0;
 		double maxNonAccuratePixels = (100 - this.precision) * this.totalPixels / 100;

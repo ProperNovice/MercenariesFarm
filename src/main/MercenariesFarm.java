@@ -7,19 +7,14 @@ public class MercenariesFarm {
 		waitClickOnceImagePrecision(ImagePrecision.CHOOSE_BOUNTY);
 		waitClickOnceImagePrecision(ImagePrecision.CHOOSE_PARTY);
 		waitClickOnceImagePrecision(ImagePrecision.PLAY);
-
-	}
-
-	private void waitClickOnceImageAction(ImageAction imageAction) {
-
-		while (!imageAction.isOnScreen())
-			Sleep.sleep();
-
-		imageAction.clickOnce();
+		waitClickOnceImagePrecision(ImagePrecision.PLAYED_03);
 
 	}
 
 	private void waitClickOnceImagePrecision(ImagePrecision imagePrecision) {
+
+		System.out.println("searching for image");
+		System.out.println(imagePrecision);
 
 		while (!imagePrecision.isOnScreen())
 			Sleep.sleep();
