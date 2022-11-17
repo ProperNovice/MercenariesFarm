@@ -8,26 +8,12 @@ public class MercenariesFarm {
 
 	}
 
-	private void waitClickOnce(ImageAction... imageActionList) {
+	private void waitClickOnce(ImageAction imageAction) {
 
-		ImageAction imageActionFound = null;
-		boolean imageFound = false;
+		while (!imageAction.isOnScreen())
+			Sleep.sleep();
 
-		while (!imageFound) {
-
-			for (ImageAction imageAction : imageActionList) {
-
-				if (!imageAction.isOnScreen())
-					continue;
-
-				imageActionFound = imageAction;
-				imageFound = true;
-
-			}
-
-		}
-
-		imageActionFound.clickOnce();
+		imageAction.clickOnce();
 
 	}
 
