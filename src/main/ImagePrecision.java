@@ -56,14 +56,14 @@ public enum ImagePrecision {
 
 	public void clickOnce() {
 
-		System.out.println("click once - " + this);
+		System.out.println("clicked once");
 		clickSleep();
 
 	}
 
 	public void clickDouble() {
 
-		System.out.println("click double - " + this);
+		System.out.println("clicked double");
 		clickSleep();
 		clickSleep();
 
@@ -106,7 +106,7 @@ public enum ImagePrecision {
 
 		double presicionPercentage = (this.totalPixels - nonAccuratePixels) * 100
 				/ this.totalPixels;
-		System.out.println("precision - " + presicionPercentage);
+		System.out.println("precision - " + Math.floor(presicionPercentage));
 
 		return presicionPercentage >= this.precision;
 

@@ -13,8 +13,8 @@ public class MercenariesFarm {
 
 	private void waitClickOnceImagePrecision(ImagePrecision imagePrecision) {
 
-		System.out.println("searching for image");
 		System.out.println(imagePrecision);
+		System.out.println("searching for image");
 
 		long start = System.currentTimeMillis();
 
