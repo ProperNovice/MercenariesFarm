@@ -41,6 +41,9 @@ public enum ImagePrecision {
 		this.topLeftImage = new Vector2(topLeftX, topLeftY);
 		this.totalPixels = this.bufferedImage.getWidth() * this.bufferedImage.getHeight();
 
+		this.centerImage = new Vector2(this.topLeftImage.x + this.bufferedImage.getWidth() / 2,
+				this.topLeftImage.y + this.bufferedImage.getHeight() / 2);
+
 	}
 
 	public void moveToCenter() {
@@ -90,9 +93,6 @@ public enum ImagePrecision {
 
 		System.out.println("found - " + imageFound);
 		System.out.println();
-
-		this.centerImage = new Vector2(this.topLeftImage.x + this.bufferedImage.getWidth() / 2,
-				this.topLeftImage.y + this.bufferedImage.getHeight() / 2);
 
 		return imageFound;
 
