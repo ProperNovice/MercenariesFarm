@@ -16,8 +16,13 @@ public class MercenariesFarm {
 		System.out.println("searching for image");
 		System.out.println(imagePrecision);
 
+		long start = System.currentTimeMillis();
+
 		while (!imagePrecision.isOnScreen())
 			Sleep.sleep();
+
+		long end = System.currentTimeMillis();
+		System.out.println("time passed - " + (end - start) + "ms");
 
 		imagePrecision.clickOnce();
 
