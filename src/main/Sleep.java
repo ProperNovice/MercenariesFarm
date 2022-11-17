@@ -2,7 +2,7 @@ package main;
 
 public class Sleep {
 
-	private static long sleepTime = 200;
+	private static long sleepTime = 500;
 
 	public static void sleep(long duration) {
 

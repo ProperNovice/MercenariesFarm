@@ -4,16 +4,28 @@ public class MercenariesFarm {
 
 	public MercenariesFarm() {
 
-		waitClickOnce(ImageAction.CHOOSE_BOUNTY);
+//		waitClickOnceImageAction(ImageAction.CHOOSE_BOUNTY);
+		waitClickOnceImagePrecision(ImagePrecision.CHOOSE_BOUNTY);
+		waitClickOnceImagePrecision(ImagePrecision.CHOOSE_PARTY);
+		waitClickOnceImagePrecision(ImagePrecision.PLAY);
 
 	}
 
-	private void waitClickOnce(ImageAction imageAction) {
+	private void waitClickOnceImageAction(ImageAction imageAction) {
 
 		while (!imageAction.isOnScreen())
 			Sleep.sleep();
 
 		imageAction.clickOnce();
+
+	}
+
+	private void waitClickOnceImagePrecision(ImagePrecision imagePrecision) {
+
+		while (!imagePrecision.isOnScreen())
+			Sleep.sleep();
+
+		imagePrecision.clickOnce();
 
 	}
 
