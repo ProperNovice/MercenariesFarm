@@ -19,7 +19,6 @@ public enum ImageAction {
 	private Robot robot;
 	private Rectangle screenRectangle = new Rectangle(Toolkit.getDefaultToolkit().getScreenSize());
 	private Vector2 topLeftVector, centerVector;
-	private long millis = 100;
 
 	private ImageAction(String fileName) {
 		create(fileName);
@@ -50,12 +49,12 @@ public enum ImageAction {
 
 	private void clickSleep() {
 
-		Sleep.sleep(this.millis);
+		Sleep.sleep();
 		moveToCenter();
 		this.robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
 		this.robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
 
-		Sleep.sleep(this.millis);
+		Sleep.sleep();
 		resetCursor();
 
 	}

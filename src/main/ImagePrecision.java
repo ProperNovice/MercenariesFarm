@@ -20,7 +20,6 @@ public enum ImagePrecision {
 	private Robot robot;
 	private Rectangle screenRectangle = new Rectangle(Toolkit.getDefaultToolkit().getScreenSize());
 	private Vector2 topLeftImage, centerImage;
-	private long millis = 100;
 	private double precision = 80, totalPixels;
 
 	private ImagePrecision(String fileName, int topLeftX, int topLeftY) {
@@ -69,12 +68,12 @@ public enum ImagePrecision {
 
 	private void clickSleep() {
 
-		Sleep.sleep(this.millis);
+		Sleep.sleep();
 		moveToCenter();
 		this.robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
 		this.robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
 
-		Sleep.sleep(this.millis);
+		Sleep.sleep();
 		resetCursor();
 		System.out.println();
 

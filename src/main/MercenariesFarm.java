@@ -4,7 +4,6 @@ public class MercenariesFarm {
 
 	public MercenariesFarm() {
 
-//		waitClickOnceImageAction(ImageAction.CHOOSE_BOUNTY);
 		waitClickOnceImagePrecision(ImagePrecision.CHOOSE_BOUNTY);
 		waitClickOnceImagePrecision(ImagePrecision.CHOOSE_PARTY);
 		waitClickOnceImagePrecision(ImagePrecision.PLAY);
