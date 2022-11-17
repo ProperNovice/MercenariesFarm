@@ -4,7 +4,7 @@ public class MercenariesFarm {
 
 	public MercenariesFarm() {
 
-		waitClickOnce(ImageAction.INSTANCE);
+		waitClickOnce(ImageAction.CHOOSE_BOUNTY);
 
 	}
 

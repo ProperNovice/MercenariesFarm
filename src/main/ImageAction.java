@@ -13,7 +13,7 @@ import javax.imageio.ImageIO;
 
 public enum ImageAction {
 
-	INSTANCE("choose bounty");
+	CHOOSE_BOUNTY("choose bounty");
 
 	private BufferedImage bufferedImage, screenImage;
 	private Robot robot;
