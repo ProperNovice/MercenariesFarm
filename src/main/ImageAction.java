@@ -54,7 +54,6 @@ public enum ImageAction {
 		this.robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
 		this.robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
 
-		Sleep.sleep();
 		resetCursor();
 
 	}
