@@ -8,6 +8,7 @@ public class MercenariesFarm {
 		waitClickOnceImagePrecision(ImagePrecision.CHOOSE_PARTY);
 		waitClickOnceImagePrecision(ImagePrecision.PLAY);
 		waitClickOnceImagePrecision(ImagePrecision.PLAYED_03);
+		waitClickOnceImagePrecision(ImagePrecision.FIGHT_GREEN);
 
 	}
 

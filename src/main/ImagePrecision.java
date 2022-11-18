@@ -14,7 +14,7 @@ import javax.imageio.ImageIO;
 public enum ImagePrecision {
 
 	CHOOSE_BOUNTY("choose bounty", 1861, 1055), CHOOSE_PARTY("choose party", 1753, 1124),
-	PLAY("play", 1878, 1053), PLAYED_03("03 played", 1936, 668);
+	PLAY("play", 1878, 1053), PLAYED_03("03 played", 1936, 668), FIGHT_GREEN("fight green", 1921, 671);
 
 	private BufferedImage bufferedImage, screenImage;
 	private Robot robot;
